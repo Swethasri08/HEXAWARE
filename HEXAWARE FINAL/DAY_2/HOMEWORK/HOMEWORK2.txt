@@ -1,0 +1,169 @@
+HEXAWARE - PYTHON FOUNDATION TRAINING - DAY 2 HOMEWORK
+======================================================
+
+Assignment 1: Binary Search Tree
+--------------------------------
+Objective: Build a BST using the given values, perform three traversals and search for 60.
+
+Approach:
+Insert a smaller value into the left subtree and a larger value into the right subtree. Inorder visits left, root and right; preorder visits root, left and right; postorder visits left, right and root.
+
+Complexity:
+Insertion and search take O(h) time per operation, where h is the height of the tree. This is O(log n) for a balanced tree and O(n) in the worst case. Each traversal takes O(n) time. Recursive calls use O(h) auxiliary space.
+
+Edge cases:
+An empty tree or a missing search value returns False. Repeated values are ignored.
+
+Sample Output:
+Inorder:
+20 30 40 50 60 70 80 
+Preorder:
+50 30 20 40 70 60 80 
+Postorder:
+20 40 30 60 80 70 50 
+Search 60: True
+
+Assignment 2: Hashing
+---------------------
+Objective: Identify repeated learner IDs, store learner details in a dictionary, search and update a record, and compare dictionary and list lookups.
+
+Approach:
+Maintain a set of visited IDs and add any repeated ID to a second set. Use a dictionary to associate each learner ID with a name. A dictionary uses hashing for lookup, while a list must be scanned until a match is found.
+
+Complexity:
+Duplicate detection takes O(n) average time. Sorting d distinct duplicate IDs for display takes O(d log d). Dictionary lookup and update take O(1) average time, while a list lookup takes O(n) time. Additional storage takes O(n) space.
+
+Edge cases:
+An empty list or a list without duplicates produces no duplicate IDs. A repeated ID is reported only once. Missing dictionary keys return Not found and are not updated.
+
+Sample Output:
+Duplicate IDs: [102, 103]
+Learners: {101: 'Arun', 102: 'Priya', 103: 'Kumar', 104: 'Divya', 105: 'Rahul', 106: 'Meena'}
+Search: Kumar
+Updated name: Priyanka
+Dictionary lookup: Kumar
+List lookup: Kumar
+
+Assignment 3: Graphs - BFS and DFS (Part A: Adjacency List and Matrix)
+----------------------------------------------------------------------
+Objective: Represent course prerequisites as a directed graph using an adjacency list and an adjacency matrix.
+
+Approach:
+The adjacency list maps each course to its next connected courses. In the adjacency matrix, 1 indicates a directed connection and 0 indicates no connection.
+Rows and columns are ordered as Python Basics, Advanced Python, Machine Learning, SQL Basics, and Data Analytics.
+
+Complexity:
+Building and storing an adjacency list takes O(V + E). Creating and storing an adjacency matrix takes O(V^2) for this simple graph. V is the number of vertices and E is the number of edges.
+
+Edge cases:
+Courses that have no outgoing connections are represented by empty lists and rows of zeros.
+
+Sample Output:
+Adjacency list:
+Python Basics : ['Advanced Python']
+Advanced Python : ['Machine Learning']
+Machine Learning : []
+SQL Basics : ['Data Analytics']
+Data Analytics : []
+Adjacency matrix:
+[0, 1, 0, 0, 0]
+[0, 0, 1, 0, 0]
+[0, 0, 0, 0, 0]
+[0, 0, 0, 0, 1]
+[0, 0, 0, 0, 0]
+
+Assignment 3: Graphs - BFS and DFS (Part B: Traversal and Path)
+---------------------------------------------------------------
+Objective: Traverse the prerequisite graph using BFS and DFS and find a path from Python Basics to Machine Learning.
+
+Approach:
+BFS uses a queue to visit the graph in levels. DFS recursively explores each branch before returning to another branch. For path finding, BFS remembers the parent of each visited course and reconstructs the shortest unweighted path once the destination is reached.
+
+Complexity:
+BFS, DFS and BFS path finding each take O(V + E) time and O(V) auxiliary space.
+
+Edge cases:
+Invalid starting nodes return an empty traversal. Unreachable destinations return None. Tracking visited nodes prevents repeated visits and infinite traversal of cycles. Both traversals give the same result here because the reachable courses form a single chain.
+
+Sample Output:
+BFS: ['Python Basics', 'Advanced Python', 'Machine Learning']
+DFS: ['Python Basics', 'Advanced Python', 'Machine Learning']
+Path: Python Basics -> Advanced Python -> Machine Learning
+
+Assignment 4: Two-Pointer Technique
+-----------------------------------
+Objective: Find two values in the sorted score list that add up to 90.
+
+Approach:
+Place the left pointer at the first element and the right pointer at the last element. If their sum is below the target, move the left pointer forward. If it is above the target, move the right pointer backward. Stop when a matching pair is found. Indices start at 0 and positions start at 1.
+
+Complexity:
+For sorted input, time is O(n) and auxiliary space is O(1). Sorting an unsorted list first adds O(n log n) time, and original indices may need to be tracked separately.
+
+Edge cases:
+If the list is empty, has only one value or contains no matching pair, return None. Sorted negative and duplicate values are supported.
+
+Sample Output:
+Scores: 20 and 70
+Indices: 1 and 6
+Positions: 2 and 7
+
+Assignment 5: Sliding Window Technique
+--------------------------------------
+Objective: Calculate each three-day attendance average and identify the three consecutive days with the highest total attendance.
+
+Approach:
+Start by calculating the sum for days 1 to 3: 80 + 90 + 70 = 240. Move the window forward by removing 80 and adding 85, giving 245. Repeat until the end of the list. Divide each window sum by 3 to obtain its average, and track the maximum sum and starting position.
+
+Complexity:
+Time complexity is O(n). Auxiliary space is O(1) excluding the list of averages, which takes O(n) output space.
+
+Edge cases:
+If the window size is zero, negative or larger than the input list, return None, an empty list and None. A window equal to the list length gives one average. If maximum totals are equal, the earliest window is selected.
+
+Sample Output:
+Days 1-3: 80.00%
+Days 2-4: 81.67%
+Days 3-5: 83.33%
+Days 4-6: 85.00%
+Days 5-7: 90.00%
+Maximum total attendance: 270
+Maximum average: 90.00%
+Best days: 5 to 7
+
+CAPSTONE ASSIGNMENT - PROBLEM FRAMING
+------------------------------------
+Problem Statement:
+A training institute requires a Training Management System (TMS) to manage learners, courses, batches, trainers, enrollments, attendance and assessment scores. Manual records can cause slow searches, repeated enrollments and difficulty tracking course prerequisites. The proposed system applies Python data structures and algorithms to make these operations efficient.
+
+Entity List:
+- Learner: Learner_ID, Name, Email, Phone
+- Course: Course_ID, Course_Name, Category, Duration
+- Batch: Batch_ID, Course_ID, Trainer_ID, Start_Date, End_Date
+- Trainer: Trainer_ID, Name, Specialization
+- Enrollment: Enrollment_ID, Learner_ID, Batch_ID, Enrollment_Date
+- Attendance: Attendance_ID, Enrollment_ID, Date, Status
+- Assessment_Score: Assessment_ID, Enrollment_ID, Assessment_Name, Score
+
+Data Structure and Algorithm Selection:
+- Search learner
+  Data structure / algorithm: Dictionary / HashMap
+  Reason / complexity: Direct lookup, O(1) average
+- Course category management
+  Data structure / algorithm: BST
+  Reason / complexity: Ordered categories, O(log n) when balanced
+- Course prerequisites
+  Data structure / algorithm: Graph
+  Reason / complexity: Traversal, O(V + E)
+- Duplicate enrollment detection
+  Data structure / algorithm: Set
+  Reason / complexity: Check learner/batch pair, O(1) average
+- Rolling attendance average
+  Data structure / algorithm: Sliding Window
+  Reason / complexity: Reuse window sum, O(n)
+- Find a pair of scores
+  Data structure / algorithm: Two-Pointer
+  Reason / complexity: Sorted input, O(n)
+
+Design Assumption:
+Each batch is associated with one course and one trainer. Learners can join different batches. A set of (learner_id, batch_id) pairs prevents repeated enrollments in the same batch.

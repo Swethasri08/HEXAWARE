@@ -1,0 +1,210 @@
+HEXAWARE - DAY 6 MINI SQL ASSIGNMENT
+Project: Training Management System (TMS)
+Tool: SQL Server Management Studio (SSMS)
+Duration: 30 minutes
+
+TASK 1 - BASIC CONCEPTS
+
+1. What is a database?
+
+A database is an organized collection of information that can be stored,
+searched, updated and managed efficiently.
+
+Example: A TMS database stores learner, course, trainer and attendance details.
+
+2. What is the difference between DBMS and RDBMS?
+
+DBMS (Database Management System):
+Software used to store and manage data. It is not necessarily relational.
+
+RDBMS (Relational Database Management System):
+A type of DBMS that organizes information into related tables. Primary keys
+and foreign keys help maintain relationships and data integrity.
+
+Examples of RDBMS: SQL Server, MySQL and PostgreSQL.
+
+3. What is the difference between SQL and NoSQL?
+
+SQL databases:
+- Store structured information in relational tables.
+- Typically use a predefined schema.
+- Use SQL to query and modify records.
+- Example: SQL Server.
+
+NoSQL databases:
+- Use models such as documents, key-value pairs or graphs.
+- Often support flexible schemas.
+- Use database-specific query methods.
+- Example: MongoDB.
+
+4. What are MDF and LDF files?
+
+MDF (Master Database File): The primary SQL Server data file. It contains
+database objects and data, such as tables and indexes.
+
+LDF (Log Database File): Contains transaction log records used for transaction
+management and database recovery.
+
+5. What are ACID properties?
+
+Atomicity: All operations in a transaction succeed together or are rolled back.
+Consistency: A transaction maintains the database rules and constraints.
+Isolation: Concurrent transactions do not improperly interfere with one another.
+Durability: Committed changes remain saved even after a system failure.
+
+
+TASK 2 - DATABASE AND TABLE CREATION
+
+-- 1. Create the practice database
+
+CREATE DATABASE TMS_PracticeDB;
+GO
+
+USE TMS_PracticeDB;
+GO
+
+-- 2. Create the Learner table and apply constraints
+
+CREATE TABLE Learner (
+    Learner_ID INT PRIMARY KEY,
+    Learner_Name VARCHAR(50) NOT NULL,
+    Email VARCHAR(100) UNIQUE,
+    Age INT CHECK (Age > 18),
+    City VARCHAR(50)
+);
+GO
+
+Explanation:
+PRIMARY KEY identifies each learner uniquely.
+NOT NULL requires a learner name.
+UNIQUE prevents duplicate email values.
+CHECK rejects non-NULL ages that are 18 or below.
+Note: CHECK alone allows NULL; add NOT NULL if an age is mandatory.
+
+
+TASK 3 - INSERT AND RETRIEVE DATA
+
+-- 1. Insert five learner records
+
+INSERT INTO Learner (Learner_ID, Learner_Name, Email, Age, City)
+VALUES
+(101, 'Arun', 'arun@gmail.com', 22, 'Jodhpur'),
+(102, 'Priya', 'priya@gmail.com', 24, 'Chennai'),
+(103, 'Anand', 'anand@gmail.com', 28, 'Jodhpur'),
+(104, 'Rahul', 'rahul@gmail.com', 26, 'Bangalore'),
+(105, 'Sneha', 'sneha@gmail.com', 21, 'Coimbatore');
+
+-- 2. Display all learner records
+
+SELECT *
+FROM Learner;
+
+Expected result: All five learner records are displayed.
+
+-- 3. Display only learner name and city
+
+SELECT Learner_Name, City
+FROM Learner;
+
+Expected result before updates:
+Arun - Jodhpur
+Priya - Chennai
+Anand - Jodhpur
+Rahul - Bangalore
+Sneha - Coimbatore
+
+-- 4. Display learners from Jodhpur
+
+SELECT *
+FROM Learner
+WHERE City = 'Jodhpur';
+
+Expected result before updates: Arun and Anand.
+
+-- 5. Display learners older than 25
+
+SELECT *
+FROM Learner
+WHERE Age > 25;
+
+Expected result: Anand (28) and Rahul (26).
+
+-- 6. Display learners whose names start with A
+
+SELECT *
+FROM Learner
+WHERE Learner_Name LIKE 'A%';
+
+Expected result: Arun and Anand.
+
+
+TASK 4 - UPDATE AND DELETE
+
+-- 1. Update the city of one learner
+
+UPDATE Learner
+SET City = 'Hyderabad'
+WHERE Learner_ID = 101;
+
+Expected result: Arun's city changes from Jodhpur to Hyderabad.
+
+-- 2. Update the age of one learner
+
+UPDATE Learner
+SET Age = 23
+WHERE Learner_ID = 102;
+
+Expected result: Priya's age changes from 24 to 23.
+
+-- 3. Delete one learner record
+
+DELETE FROM Learner
+WHERE Learner_ID = 105;
+
+SELECT *
+FROM Learner;
+
+Expected result: Sneha's record is removed. Four learner records remain:
+Arun, age 22, Hyderabad
+Priya, age 23, Chennai
+Anand, age 28, Jodhpur
+Rahul, age 26, Bangalore
+
+-- 4. Difference between DELETE, TRUNCATE and DROP
+
+DELETE:
+Removes selected rows or all rows from a table.
+Supports a WHERE condition.
+The table structure remains.
+SQL category: DML.
+
+TRUNCATE:
+Removes all rows from a table.
+Does not support a WHERE condition.
+The table structure remains.
+SQL category: DDL in SQL Server.
+
+DROP:
+Removes the table and its records.
+Does not support a WHERE condition.
+The table structure no longer exists.
+SQL category: DDL.
+
+Demonstration syntax only; do not execute on the practice table if you
+want to retain your work:
+-- DELETE FROM Learner WHERE Learner_ID = 101;
+-- TRUNCATE TABLE Learner;
+-- DROP TABLE Learner;
+
+
+SUBMISSION CHECKLIST
+
+- Copy the SQL statements (excluding explanatory text) into SSMS.
+- Execute Task 2 before Tasks 3 and 4 against a fresh practice database.
+- Save the SQL commands separately as Mini_TMS_Assignment.sql if required.
+- Capture your own screenshots of table creation and query results.
+- Be ready to explain the SQL statements.
+
+Note: The original Day 6 sample records and update/delete values have been
+retained. Expected outputs follow the order of the tasks and are not new
+execution results. Actual row display order is not guaranteed without ORDER BY.

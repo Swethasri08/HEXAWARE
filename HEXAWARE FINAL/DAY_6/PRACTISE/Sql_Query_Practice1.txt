@@ -1,0 +1,40 @@
+SQL Practice Query output
+
+Result 1
+Learner_ID  Learner_Name  Course_Name   Enrollment_ID  Enrollment_Date
+101         Arun          Python        1              2026-12-01
+102         Priya         Java          2              2026-12-02
+103         Anand         Python        3              2026-12-03
+104         Rahul         SQL           4              2026-12-04
+101         Arun          Data Science  5              2026-12-05
+102         Priya         Python        6              2026-12-06
+103         Anand         SQL           7              2026-12-07
+
+Result 2
+Course_ID  Course_Name      Total_Enrollments
+201        Python           3
+203        SQL              2
+204        Data Science     1
+202        Java             1
+205        Cloud Computing  0
+
+Result 3
+Learner_ID  Learner_Name  City
+(No rows returned)
+
+Result 4
+Learner_ID  Learner_Name  Course_Name   Attendance_Date  Attendance_Status
+101         Arun          Python        2026-12-10       Present
+102         Priya         Java          2026-12-10       Absent
+103         Anand         Python        2026-12-10       Present
+104         Rahul         SQL           2026-12-10       Absent
+101         Arun          Data Science  2026-12-10       Present
+102         Priya         Python        2026-12-10       Present
+103         Anand         SQL           2026-12-10       Absent
+
+Result 5
+Learner_ID  Learner_Name  Total_Attendance  Total_Present  Total_Absent  Attendance_Percentage
+101         Arun          2                 2              0             100.00
+102         Priya         2                 1              1             50.00
+103         Anand         2                 1              1             50.00
+104         Rahul         1                 0              1             0.00

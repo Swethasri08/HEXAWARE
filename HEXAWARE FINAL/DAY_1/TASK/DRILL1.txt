@@ -1,0 +1,43 @@
+Objective
+To search for a specific learner ID in a sorted list using the Binary Search algorithm and return its index position.
+Given List
+[101, 105, 109, 112, 115, 120, 125, 130, 135, 140]
+
+Target value: 125
+Dry Run
+Step	Left	Right	Mid	   MiddleValue	    Decision
+1	      0	    9	     4	     115	        Search right half
+2	      5	    9	     7	     130	        Search left half
+3	      5	    6	     5	     120	        Search right half
+4	      6	    6	     6	     125	        Target found
+
+
+Result: The learner ID 125 is found at index 6.
+Explanation Questions
+1. Why must the data be sorted before applying Binary Search?
+
+Binary Search works by comparing the target value with the middle element. When the elements are arranged in sorted order, the algorithm can easily decide whether to continue searching on the left or right side. Without sorting, this decision may be incorrect.
+
+2. What happens to the search space in every iteration?
+
+During each unsuccessful iteration, the algorithm removes approximately half of the remaining elements from consideration. This reduces the number of comparisons required to locate the target.
+
+Example: 10 elements → 5 elements → 2 elements → 1 element.
+
+3. What is the time complexity?
+
+Time Complexity: O(log n)
+
+Binary Search has logarithmic time complexity because the search area becomes approximately half its previous size after each unsuccessful comparison.
+
+4. What is the space complexity?
+
+Space Complexity: O(1)
+
+The iterative Binary Search algorithm uses a fixed number of variables, such as left, right and mid. It does not require additional lists or recursive function calls.
+Expected Output
+- Searching for 125 returns 6.
+- Searching for 115 returns 4.
+- Searching for 200 returns -1, indicating that the element is unavailable.
+Conclusion
+Binary Search is an efficient searching technique that quickly identifies an element in a sorted list by repeatedly reducing the search range.

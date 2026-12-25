@@ -1,0 +1,205 @@
+HEXAWARE - DAY 6 ADVANCED SQL REPORTING
+Project: Training Management System (TMS)
+Tool: SQL Server Management Studio (SSMS)
+
+PROBLEM 1 - TOP FIVE COURSES BY COMPLETION
+
+Question:
+Find the five courses with the highest number of learners who have
+completed the course.
+
+Approach:
+The Enrollment table initially does not contain a completion status.
+Add a Completion_Status field to distinguish Completed and In Progress
+enrollments. Count distinct learner IDs for each course so that the same
+learner is not counted twice for the same course.
+
+SQL Answer:
+
+-- Step 1: Add the column if it does not already exist.
+-- Select the existing TMS database containing the required tables first.
+
+IF COL_LENGTH('dbo.Enrollment', 'Completion_Status') IS NULL
+BEGIN
+    ALTER TABLE dbo.Enrollment
+    ADD Completion_Status VARCHAR(20) NOT NULL
+        CONSTRAINT DF_Enrollment_Completion
+        DEFAULT 'In Progress' WITH VALUES;
+
+    ALTER TABLE dbo.Enrollment
+    ADD CONSTRAINT CK_Enrollment_Completion
+        CHECK (Completion_Status IN ('Completed', 'In Progress'));
+END;
+GO
+
+-- Step 2: Record actual completion information.
+-- Only update the enrollments that are confirmed as completed.
+-- Example syntax (replace the placeholder with a verified enrollment ID):
+-- UPDATE Enrollment
+-- SET Completion_Status = 'Completed'
+-- WHERE Enrollment_ID = <verified enrollment ID>;
+
+-- Step 3: Display the top five courses.
+-- Use this query if Enrollment directly contains Course_ID,
+-- as shown in the original Day 6 screenshot.
+
+SELECT TOP 5
+    C.Course_ID,
+    C.Course_Name,
+    COUNT(DISTINCT E.Learner_ID) AS Completed_Learners
+FROM Course C
+INNER JOIN Enrollment E
+    ON C.Course_ID = E.Course_ID
+WHERE E.Completion_Status = 'Completed'
+GROUP BY C.Course_ID, C.Course_Name
+ORDER BY Completed_Learners DESC, C.Course_ID;
+
+Alternative for the Day 5 TMS schema:
+If Enrollment contains Batch_ID rather than Course_ID, connect
+Enrollment to Batch and then to Course.
+
+SELECT TOP 5
+    C.Course_ID,
+    C.Course_Name,
+    COUNT(DISTINCT E.Learner_ID) AS Completed_Learners
+FROM Course C
+INNER JOIN Batch B
+    ON C.Course_ID = B.Course_ID
+INNER JOIN Enrollment E
+    ON B.Batch_ID = E.Batch_ID
+WHERE E.Completion_Status = 'Completed'
+GROUP BY C.Course_ID, C.Course_Name
+ORDER BY Completed_Learners DESC, C.Course_ID;
+
+Sample Output (from the original PDF, page 3):
+
+Course ID: 201
+Course Name: Python
+Completed Learners: 2
+
+Course ID: 204
+Course Name: Data Science
+Completed Learners: 1
+
+Only two courses appear in the supplied output because only two courses
+are shown with completed learners. Actual output depends on the
+completion data recorded in the database.
+
+
+PROBLEM 2 - MONTH-WISE ATTENDANCE PERCENTAGE
+
+Question:
+Calculate the attendance percentage for every year and month.
+Display the total attendance records, present records, absent records
+and attendance percentage.
+
+Assumption:
+Each attendance row represents one scheduled learner-session.
+
+Formula:
+Attendance Percentage = (Present Sessions / Total Sessions) * 100
+
+SQL Answer:
+
+SELECT
+    YEAR(Attendance_Date) AS Attendance_Year,
+    MONTH(Attendance_Date) AS Attendance_Month,
+    COUNT(*) AS Total_Attendance_Records,
+    SUM(CASE WHEN Status = 'Present' THEN 1 ELSE 0 END)
+        AS Total_Present,
+    SUM(CASE WHEN Status = 'Absent' THEN 1 ELSE 0 END)
+        AS Total_Absent,
+    CAST(
+        100.0 * SUM(CASE WHEN Status = 'Present' THEN 1 ELSE 0 END)
+        / NULLIF(COUNT(*), 0)
+        AS DECIMAL(5,2)
+    ) AS Attendance_Percentage
+FROM Attendance
+GROUP BY YEAR(Attendance_Date), MONTH(Attendance_Date)
+ORDER BY Attendance_Year, Attendance_Month;
+
+Note:
+This query uses Status, as in the Day 5 schema and the written Day 6
+question. If your Attendance table uses Attendance_Status, as in the
+Day 6 screenshot, replace Status with Attendance_Status.
+
+Explanation:
+YEAR and MONTH extract the year and month from the attendance date.
+COUNT(*) calculates the total attendance records in each month.
+CASE WHEN identifies present and absent records separately.
+NULLIF avoids division by zero.
+CAST displays the percentage with two decimal places.
+
+Sample Output (from the original PDF, page 4):
+Year: 2026
+Month: 12 (December)
+Total Attendance Records: 7
+Total Present: 4
+Total Absent: 3
+Attendance Percentage: 57.14%
+
+Calculation:
+(4 / 7) * 100 = 57.14% (rounded to two decimal places).
+
+
+PROBLEM 3 - TRAINERS WITH ABOVE-AVERAGE BATCH LOAD
+
+Question:
+Display the trainers whose assigned batch count is greater than the
+average batch count of all trainers.
+
+Approach:
+Trainer load is the number of batches assigned to a trainer.
+First calculate the batch count for each trainer using a CTE.
+Then compare each trainer's batch count with the overall average.
+
+SQL Answer:
+
+;WITH TrainerLoad AS (
+    SELECT
+        T.Trainer_ID,
+        T.Trainer_Name,
+        COUNT(B.Batch_ID) AS Total_Batches
+    FROM Trainer T
+    LEFT JOIN Batch B
+        ON T.Trainer_ID = B.Trainer_ID
+    GROUP BY T.Trainer_ID, T.Trainer_Name
+)
+SELECT *
+FROM TrainerLoad
+WHERE Total_Batches > (
+    SELECT AVG(CAST(Total_Batches AS DECIMAL(10,2)))
+    FROM TrainerLoad
+);
+
+Explanation:
+LEFT JOIN includes trainers who have no assigned batches.
+COUNT(B.Batch_ID) returns the number of assigned batches, including
+zero for a trainer with no matches.
+GROUP BY calculates the batch load separately for every trainer.
+AVG calculates the overall average, including trainers with zero batches.
+CAST preserves fractional averages.
+The WHERE condition selects only trainers above the average.
+
+Sample Output (from the original PDF, page 4):
+
+Trainer ID: 301
+Trainer Name: Karthik
+Total Batches: 2
+
+Trainer ID: 302
+Trainer Name: Priya
+Total Batches: 2
+
+
+RESULT
+
+All three advanced reporting questions have been covered:
+1. Top courses by learner completion using JOIN, GROUP BY and TOP.
+2. Monthly attendance percentages using aggregate functions and CASE.
+3. Above-average trainer batch load using a CTE and subquery.
+
+Verification note:
+The sample values above are transcribed from the supplied screenshots,
+not newly executed results. The actual results depend on the database
+schema and data. The code has not been executed against a live database.

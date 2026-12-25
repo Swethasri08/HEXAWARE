@@ -1,0 +1,236 @@
+HEXAWARE – HANDS-ON PROBLEMS
+Problem 1: Search a Learner
+1. Problem Understanding
+
+A list contains learner details such as ID, name and course. The objective is to search for a particular learner using their ID.
+
+If the learner ID is available, return the complete learner record. Otherwise, return None.
+
+2. Selected Data Structure
+
+Python List
+
+Reason:
+- A list can store multiple learner dictionaries.
+- Each learner record can be accessed individually.
+- Linear Search does not require sorted data.
+3. Output
+{'id': 103, 'name': 'Raj', 'course': 'Python'}
+None
+
+
+4. Dry Run
+
+Target learner ID: 103
+
+Iteration 1: Compare 103 with 101. Not matched.
+
+Iteration 2: Compare 103 with 102. Not matched.
+
+Iteration 3: Compare 103 with 103. Match found.
+
+The function returns the complete learner record of Raj.
+
+5. Complexity
+
+Time Complexity: O(n)
+
+In the worst case, all learner records must be checked.
+
+Auxiliary Space Complexity: O(1)
+
+Only a constant amount of additional memory is required.
+Problem 2: Sort a Batch Roster
+1. Problem Understanding
+
+A list contains learner details along with their assessment scores. The objective is to arrange the learners from the highest score to the lowest score using Bubble Sort.
+
+2. Selected Data Structure
+
+Python List
+
+Reason:
+- A list can hold multiple learner records.
+- Scores can be accessed using dictionary keys.
+- Learner records can be exchanged using their index positions.
+3. Output
+{'id': 102, 'name': 'Neha', 'score': 92}
+{'id': 104, 'name': 'Priya', 'score': 85}
+{'id': 101, 'name': 'Amit', 'score': 75}
+{'id': 103, 'name': 'Raj', 'score': 68}
+
+
+4. Dry Run
+
+Initial scores: [75, 92, 68, 85]
+
+Pass 1:
+
+Compare 75 and 92: Swap.
+
+Compare 75 and 68: No swap.
+
+Compare 68 and 85: Swap.
+
+Result: [92, 75, 85, 68]
+
+Pass 2:
+
+Compare 92 and 75: No swap.
+
+Compare 75 and 85: Swap.
+
+Result: [92, 85, 75, 68]
+
+Pass 3:
+
+Compare 92 and 85: No swap.
+
+Final sorted scores: [92, 85, 75, 68]
+
+5. Complexity
+
+Time Complexity: O(n²)
+
+Bubble Sort uses nested loops to compare and exchange adjacent elements.
+
+Auxiliary Space Complexity: O(1)
+
+The sorting process takes place within the original list without creating another list.
+
+Note: This implementation changes the original learner list.
+Problem 3: Detect Duplicate Enrollments
+1. Problem Understanding
+
+Each enrollment record consists of a learner ID and a course name. The objective is to identify learners who have enrolled in the same course more than once.
+
+2. Selected Data Structure
+
+Python Set
+
+Reason:
+- A set maintains unique elements.
+- Membership checking is efficient.
+- Previously visited enrollment records can be identified easily.
+- Duplicate detection can be performed without nested loops.
+3. Output
+[(101, 'Python'), (102, 'Java')]
+
+
+4. Dry Run
+
+Iteration 1: (101, "Python") is not present in the set. Add it to the set.
+
+Iteration 2: (102, "Java") is not present in the set. Add it to the set.
+
+Iteration 3: (103, "Python") is not present in the set. Add it to the set.
+
+Iteration 4: (101, "Python") already exists. Add it to the duplicate list.
+
+Iteration 5: (104, "SQL") is not present in the set. Add it to the set.
+
+Iteration 6: (102, "Java") already exists. Add it to the duplicate list.
+
+Final duplicate enrollments:
+[(101, "Python"), (102, "Java")]
+
+
+5. Complexity
+
+Time Complexity: O(n) on average.
+
+Each enrollment record is visited once, and set membership checking takes constant time on average.
+
+Auxiliary Space Complexity: O(n)
+
+Additional memory is required to maintain visited enrollments and duplicate records.
+
+6. Why is Set Suitable?
+
+A set allows efficient identification of previously encountered elements. Therefore, duplicate enrollments can be detected without repeatedly comparing every record with all other records.
+Problem 4: Compute Running Attendance Total
+1. Problem Understanding
+
+A list contains the number of learners attending classes each day. The objective is to calculate the cumulative attendance total after every day.
+
+2. Selected Data Structure
+
+Python List and Accumulator Variable
+
+Reason:
+- A list stores the daily attendance values.
+- An accumulator variable maintains the current total.
+- A separate result list stores the cumulative attendance values.
+3. Output
+[20, 38, 60, 79, 100]
+
+
+4. Dry Run
+
+Daily attendance: [20, 18, 22, 19, 21]
+
+Initial total = 0
+
+Day 1: 0 + 20 = 20
+
+Day 2: 20 + 18 = 38
+
+Day 3: 38 + 22 = 60
+
+Day 4: 60 + 19 = 79
+
+Day 5: 79 + 21 = 100
+
+Final running attendance total:
+[20, 38, 60, 79, 100]
+
+
+5. Complexity
+
+Time Complexity: O(n)
+
+Each daily attendance value is processed only once.
+
+Space Complexity: O(n), including the output list.
+
+The result list stores the cumulative attendance values for all days. Excluding the output list, auxiliary space is O(1).
+Final Complexity Comparison
+Problem 1: Search a Learner
+
+Algorithm: Linear Search
+
+Data Structure: List
+
+Time Complexity: O(n)
+
+Auxiliary Space Complexity: O(1)
+
+Problem 2: Sort a Batch Roster
+
+Algorithm: Bubble Sort
+
+Data Structure: List
+
+Time Complexity: O(n²)
+
+Auxiliary Space Complexity: O(1)
+
+Problem 3: Detect Duplicate Enrollments
+
+Algorithm: Set-based Duplicate Detection
+
+Data Structure: Set and List
+
+Time Complexity: O(n) average
+
+Auxiliary Space Complexity: O(n)
+
+Problem 4: Compute Running Attendance Total
+
+Algorithm: List Traversal with Accumulator
+
+Data Structure: List
+
+Time Complexity: O(n)
+
+Space Complexity: O(n), including output storage.
